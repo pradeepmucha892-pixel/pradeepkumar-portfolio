@@ -1,0 +1,6 @@
+# Ignore local development and cache files
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+.DS_Store

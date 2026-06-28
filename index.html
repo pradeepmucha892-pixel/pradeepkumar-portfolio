@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pradeep Kumar | Video Editor · Motion Designer · Storyteller</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #0a0a0a;
+            --color-surface: #111111;
+            --color-surface-light: #1a1a1a;
+            --color-accent: #c41e3a;
+            --color-accent-glow: rgba(196, 30, 58, 0.3);
+            --color-text: #e8e6e3;
+            --color-text-muted: #888888;
+            --color-text-dim: #555555;
+            --font-heading: 'Playfair Display', Georgia, serif;
+            --font-body: 'Inter', -apple-system, sans-serif;
+            --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--color-bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-accent);
+            border-radius: 3px;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.4s var(--transition-smooth);
+            backdrop-filter: blur(0px);
+            background: transparent;
+        }
+
+        .nav.scrolled {
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(20px);
+            padding: 1rem 3rem;
+            border-bottom: 1px solid rgba(196, 30, 58, 0.1);
+        }
+
+        .nav-logo {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--color-text);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-logo span {
+            color: var(--color-accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--color-accent);
+            transition: width 0.3s var(--transition-smooth);
+        }
+
+        .nav-links a:hover {
+            color: var(--color-text);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 6rem 2rem 4rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(196, 30, 58, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(196, 30, 58, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            width: 100%;
+            align-items: center;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s 0.2s forwards;
+        }
+
+        .hero-label::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--color-accent);
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+            opacity: 0;
+            animation: fadeInUp 0.8s 0.4s forwards;
+        }
+
+        .hero-title .accent {
+            color: var(--color-accent);
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--color-text-muted);
+            max-width: 500px;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s 0.6s forwards;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s 0.8s forwards;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 2px;
+            transition: all 0.3s var(--transition-smooth);
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--color-accent);
+            color: white;
+            box-shadow: 0 4px 20px rgba(196, 30, 58, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(196, 30, 58, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-text);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--color-accent);
+            color: var(--color-accent);
+        }
+
+        .hero-image {
+            position: relative;
+            opacity: 0;
+            animation: fadeIn 1s 0.6s forwards;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 4px;
+            filter: grayscale(30%) contrast(1.1);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            transition: all 0.5s ease;
+        }
+
+        .hero-image:hover img {
+            filter: grayscale(0%) contrast(1);
+            transform: scale(1.02);
+        }
+
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: -20px;
+            width: 100%;
+            height: 100%;
+            border: 1px solid var(--color-accent);
+            border-radius: 4px;
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0;
+            animation: fadeIn 1s 1.2s forwards;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--color-text-dim);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--color-accent), transparent);
+            animation: scrollPulse 2s infinite;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background: var(--color-accent);
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--color-surface);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .about-text p {
+            color: var(--color-text-muted);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text .highlight {
+            color: var(--color-text);
+            font-weight: 500;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-item {
+            padding: 2rem;
+            background: var(--color-surface-light);
+            border-radius: 4px;
+            border-left: 2px solid var(--color-accent);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-4px);
+        }
+
+        .stat-number {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            letter-spacing: 0.05em;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+        }
+
+        .skill-category {
+            background: var(--color-surface);
+            padding: 2.5rem;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.4s ease;
+        }
+
+        .skill-category:hover {
+            border-color: rgba(196, 30, 58, 0.2);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .skill-category h3 {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-text);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .skill-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--color-accent);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 0.6rem 0;
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .skill-list li:last-child {
+            border-bottom: none;
+        }
+
+        .skill-list li::before {
+            content: '—';
+            color: var(--color-accent);
+            font-weight: 600;
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            background: var(--color-surface);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .portfolio-item {
+            position: relative;
+            background: var(--color-bg);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: all 0.4s var(--transition-smooth);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border-color: rgba(196, 30, 58, 0.2);
+        }
+
+        .portfolio-item:nth-child(3) {
+            grid-column: span 2;
+        }
+
+        .portfolio-embed {
+            width: 100%;
+            aspect-ratio: 9/16;
+            max-height: 500px;
+            border: none;
+            display: block;
+        }
+
+        .portfolio-item:nth-child(3) .portfolio-embed {
+            aspect-ratio: 16/9;
+            max-height: 400px;
+        }
+
+        .portfolio-info {
+            padding: 1.5rem 2rem;
+        }
+
+        .portfolio-info h3 {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-text);
+        }
+
+        .portfolio-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: var(--color-text-dim);
+        }
+
+        .portfolio-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .portfolio-tag {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(196, 30, 58, 0.1);
+            color: var(--color-accent);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border-radius: 2px;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Approach Section */
+        .approach-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .approach-card {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: var(--color-surface);
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .approach-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--color-accent);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .approach-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .approach-card:hover {
+            border-color: rgba(196, 30, 58, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .approach-icon {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .approach-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .approach-card p {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--color-surface);
+            text-align: center;
+        }
+
+        .contact-quote {
+            font-family: var(--font-heading);
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-style: italic;
+            color: var(--color-text);
+            margin-bottom: 3rem;
+            line-height: 1.4;
+        }
+
+        .contact-quote .accent {
+            color: var(--color-accent);
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            background: var(--color-bg);
+            color: var(--color-text);
+            text-decoration: none;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            border-color: var(--color-accent);
+            color: var(--color-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.1);
+        }
+
+        .contact-link svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .contact-cta {
+            margin-top: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        footer p {
+            color: var(--color-text-dim);
+            font-size: 0.85rem;
+        }
+
+        footer .heart {
+            color: var(--color-accent);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; transform: scaleY(1); }
+            50% { opacity: 1; transform: scaleY(1.2); }
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s var(--transition-smooth);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 3rem;
+            }
+
+            .hero-subtitle {
+                margin: 0 auto 2.5rem;
+            }
+
+            .hero-cta {
+                justify-content: center;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .hero-image img {
+                max-width: 280px;
+                margin: 0 auto;
+                display: block;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-item:nth-child(3) {
+                grid-column: span 1;
+            }
+
+            .approach-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .approach-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-link {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+        }
+
+        /* Grain texture overlay */
+        .grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body>
+    <div class="grain"></div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <a href="#" class="nav-logo">Pradeep<span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#approach">Approach</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-grid">
+            <div class="hero-content">
+                <div class="hero-label">Video Editor &middot; Motion Designer &middot; Storyteller</div>
+                <h1 class="hero-title">
+                    Crafting <span class="accent">cinematic</span> stories through the art of editing.
+                </h1>
+                <p class="hero-subtitle">
+                    I'm a creative video editor and motion designer focused on crafting cinematic, meaningful, and visually powerful stories. I work with editing, color grading, typography, and motion design to turn raw footage into emotions, rhythm, and impact.
+                </p>
+                <div class="hero-cta">
+                    <a href="#work" class="btn btn-primary">View Selected Work</a>
+                    <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="./images/pradeep.jpg" alt="Pradeep Kumar - Video Editor" id="profile-img">
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-container">
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <div class="section-label">About Me</div>
+                    <h2 class="section-title">Every frame tells a story. I make sure it's worth watching.</h2>
+                    <p>
+                        My name is <span class="highlight">Pradeep Kumar</span>. I am a passionate video editor, motion designer, and aspiring filmmaker from India. I enjoy working on projects that blend strong visuals with emotion, rhythm, and storytelling.
+                    </p>
+                    <p>
+                        My journey started with simple edits, and over time I developed skills in cinematic editing, typography-based videos, Instagram trending edits, documentary-style storytelling, and color grading. I can edit long-form videos too for YouTube purpose.
+                    </p>
+                    <p>
+                        I believe that good editing is not just about cuts and effects — it's about <span class="highlight">timing, mood, and honesty</span>. My goal is to keep improving every day and create work that feels real, impactful, and memorable.
+                    </p>
+                </div>
+                <div class="about-stats reveal">
+                    <div class="stat-item">
+                        <div class="stat-number">8+</div>
+                        <div class="stat-label">Projects Completed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Core Tools Mastered</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Content Styles</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">&infin;</div>
+                        <div class="stat-label">Stories to Tell</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="section-container">
+            <div class="section-label reveal">Expertise</div>
+            <h2 class="section-title reveal">Skills & Tools</h2>
+            <div class="skills-grid reveal">
+                <div class="skill-category">
+                    <h3><span class="skill-icon">&#x270E;</span> Editing & Post-Production</h3>
+                    <ul class="skill-list">
+                        <li>Video Editing (Premiere Pro, DaVinci Resolve)</li>
+                        <li>Cinematic Cuts & Transitions</li>
+                        <li>Rhythm & Pacing</li>
+                        <li>Story-based Editing</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3><span class="skill-icon">&#x2728;</span> Motion & Design</h3>
+                    <ul class="skill-list">
+                        <li>Motion Design (After Effects)</li>
+                        <li>Typography Videos</li>
+                        <li>Visual Effects (Basic to Intermediate)</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3><span class="skill-icon">&#x1F3A8;</span> Color & Look</h3>
+                    <ul class="skill-list">
+                        <li>Color Grading (DaVinci Resolve)</li>
+                        <li>Mood-based Color Correction</li>
+                        <li>Film Look Creation</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3><span class="skill-icon">&#x1F4F9;</span> Content Styles</h3>
+                    <ul class="skill-list">
+                        <li>Trending Instagram Edits</li>
+                        <li>Documentary Style</li>
+                        <li>Talking Head Videos</li>
+                        <li>YouTube Long-form Videos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="work">
+        <div class="section-container">
+            <div class="section-label reveal">Selected Work</div>
+            <h2 class="section-title reveal">A selection of my recent and best projects. Each project reflects my growth, experimentation, and dedication to quality.</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item reveal">
+                    <span class="portfolio-tag">Cinematic</span>
+                    <iframe class="portfolio-embed" src="https://www.instagram.com/reel/DTFABc8Efv5/embed" allowfullscreen></iframe>
+                    <div class="portfolio-info">
+                        <h3>Cinematic Short</h3>
+                        <div class="portfolio-meta">
+                            <span>Video Editing, Color Grading</span>
+                            <span>DaVinci Resolve</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item reveal">
+                    <span class="portfolio-tag">Typography</span>
+                    <iframe class="portfolio-embed" src="https://www.instagram.com/reel/DSJ0liOiVLj/embed" allowfullscreen></iframe>
+                    <div class="portfolio-info">
+                        <h3>Talking Head Video</h3>
+                        <div class="portfolio-meta">
+                            <span>Editing, Communication</span>
+                            <span>Adobe Premiere Pro</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item reveal">
+                    <span class="portfolio-tag">Documentary</span>
+                    <iframe class="portfolio-embed" src="https://www.instagram.com/reel/DRL71Gziewq/embed" allowfullscreen></iframe>
+                    <div class="portfolio-info">
+                        <h3>Documentary Edit</h3>
+                        <div class="portfolio-meta">
+                            <span>Editing, Sound Design</span>
+                            <span>Premiere Pro</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item reveal">
+                    <span class="portfolio-tag">Social Media</span>
+                    <iframe class="portfolio-embed" src="https://www.instagram.com/reel/DSo3Irmic8u/embed" allowfullscreen></iframe>
+                    <div class="portfolio-info">
+                        <h3>Social Media Short</h3>
+                        <div class="portfolio-meta">
+                            <span>Editing, Color Correction</span>
+                            <span>Premiere Pro, DaVinci</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item reveal">
+                    <span class="portfolio-tag">VFX</span>
+                    <iframe class="portfolio-embed" src="https://www.instagram.com/reel/DTVA2XME7jo/embed" allowfullscreen></iframe>
+                    <div class="portfolio-info">
+                        <h3>Effect Based Video</h3>
+                        <div class="portfolio-meta">
+                            <span>Masking and Effects</span>
+                            <span>After Effects</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item reveal">
+                    <span class="portfolio-tag">AI Typography</span>
+                    <iframe class="portfolio-embed" src="https://www.instagram.com/reel/DTk20gdDbBO/embed" allowfullscreen></iframe>
+                    <div class="portfolio-info">
+                        <h3>AI Typography Short</h3>
+                        <div class="portfolio-meta">
+                            <span>Editing, AI Skills</span>
+                            <span>After Effects</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item reveal">
+                    <span class="portfolio-tag">Typography</span>
+                    <iframe class="portfolio-embed" src="https://www.instagram.com/reel/DUk8c3lic1y/embed" allowfullscreen></iframe>
+                    <div class="portfolio-info">
+                        <h3>Talking Head + Typo Edit</h3>
+                        <div class="portfolio-meta">
+                            <span>Editing, Sound Design, Typography</span>
+                            <span>Premiere Pro</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item reveal">
+                    <span class="portfolio-tag">Storytelling</span>
+                    <iframe class="portfolio-embed" src="https://www.instagram.com/reel/DUamVByAZEp/embed" allowfullscreen></iframe>
+                    <div class="portfolio-info">
+                        <h3>Storytelling Video</h3>
+                        <div class="portfolio-meta">
+                            <span>Editing, Filmmaking, Storytelling</span>
+                            <span>DaVinci Resolve, Premiere Pro</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Approach Section -->
+    <section class="approach" id="approach">
+        <div class="section-container">
+            <div class="section-label reveal">My Philosophy</div>
+            <h2 class="section-title reveal">My Approach</h2>
+            <p class="reveal" style="color: var(--color-text-muted); max-width: 600px; margin-bottom: 2rem; line-height: 1.7;">
+                I believe in simple, honest, and purposeful editing. For me, editing is not just technical work — it's creative problem solving.
+            </p>
+            <div class="approach-grid">
+                <div class="approach-card reveal">
+                    <span class="approach-icon">&#x1F4AC;</span>
+                    <h3>Clean Storytelling</h3>
+                    <p>Every cut serves the narrative. No fluff, no distraction — just pure story.</p>
+                </div>
+                <div class="approach-card reveal">
+                    <span class="approach-icon">&#x2764;</span>
+                    <h3>Emotion First</h3>
+                    <p>Emotion over excessive effects. The feeling matters more than the flash.</p>
+                </div>
+                <div class="approach-card reveal">
+                    <span class="approach-icon">&#x1F3B5;</span>
+                    <h3>Pacing & Rhythm</h3>
+                    <p>Timing is everything. The beat of the edit dictates the heartbeat of the story.</p>
+                </div>
+                <div class="approach-card reveal">
+                    <span class="approach-icon">&#x1F3A8;</span>
+                    <h3>Visual Consistency</h3>
+                    <p>A unified look and feel that ties every frame together into a cohesive vision.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-container">
+            <div class="section-label reveal">Collaborate</div>
+            <p class="contact-quote reveal">
+                "<span class="accent">Invoke emotions</span> through edits."
+            </p>
+            <p style="color: var(--color-text-muted); max-width: 500px; margin: 0 auto 2rem; line-height: 1.7;" class="reveal">
+                I'm open to freelance projects, collaborations, and creative opportunities. If you like my work and want to create something meaningful together, feel free to contact me.
+            </p>
+            <div class="contact-links reveal">
+                <a href="mailto:solopradeepkumar@gmail.com?subject=Video Editing Help&body=Hi Pradeep, I need help with editing." class="contact-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    Email
+                </a>
+                <a href="https://www.instagram.com/prd33ep" target="_blank" class="contact-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    Instagram
+                </a>
+                <a href="https://www.youtube.com/@pradeepmov" target="_blank" class="contact-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.07C5.12 19.54 12 19.54 12 19.54s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                    YouTube
+                </a>
+                <a href="https://wa.me/918824604636?text=Hi can you edit my video" target="_blank" class="contact-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    WhatsApp
+                </a>
+            </div>
+            <div class="contact-cta reveal">
+                <a href="mailto:solopradeepkumar@gmail.com" class="btn btn-primary">Start a Project</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p> Crafted with <span class="heart">&hearts;</span> by Pradeep Kumar. Invoke emotions through edits.</p>
+    </footer>
+
+    <script>
+        // Navigation scroll effect
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for reveal animations
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Parallax effect for hero image
+        const heroImage = document.querySelector('.hero-image');
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            if (heroImage && scrolled < window.innerHeight) {
+                heroImage.style.transform = `translateY(${scrolled * 0.15}px)`;
+            }
+        });
+
+        // Profile image fallback
+        const profileImg = document.getElementById('profile-img');
+        profileImg.onerror = function() {
+            this.src = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=500&fit=crop&crop=face';
+        };
+    </script>
+</body>
+</html>
